@@ -42,3 +42,8 @@ next-env.d.ts
 
 #template
 HighTechIT-1.0.0
+
+# cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*
