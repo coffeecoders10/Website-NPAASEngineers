@@ -4,30 +4,56 @@ import {
   AppBar,
   Box,
   Button,
+  Collapse,
   Container,
   Drawer,
   IconButton,
   List,
   ListItemButton,
   ListItemText,
+  MenuItem,
+  Paper,
   Toolbar,
   Typography,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { categories } from "@/data/products";
 
 const navLinks = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
-  { label: "Services", id: "services" },
   { label: "Products", id: "products" },
+  { label: "Services", id: "services" },
+  { label: "Industries", id: "industries" },
+  { label: "Projects", id: "projects" },
   { label: "Team", id: "team" },
   { label: "Contact", id: "contact" },
 ];
 
+const productLinks = [
+  { label: "All Products", href: "/products" },
+  ...categories.map((c) => ({ label: c.name, href: `/products/${c.slug}` })),
+];
+
+const navButtonSx = {
+  color: "white",
+  fontWeight: 500,
+  fontSize: "0.95rem",
+  "&:hover": { color: "secondary.main" },
+  transition: "color 0.3s",
+};
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -36,7 +62,9 @@ export default function Navbar() {
   }, []);
 
   const scrollToSection = (id: string) => {
-    if (id === "home") {
+    if (pathname !== "/") {
+      router.push(id === "home" ? "/" : `/#${id}`);
+    } else if (id === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       const el = document.getElementById(id);
@@ -75,21 +103,44 @@ export default function Navbar() {
 
             {/* Desktop nav links - right aligned */}
             <Box sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 0.5 }}>
-              {navLinks.map((link) => (
-                <Button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  sx={{
-                    color: "white",
-                    fontWeight: 500,
-                    fontSize: "0.95rem",
-                    "&:hover": { color: "secondary.main" },
-                    transition: "color 0.3s",
-                  }}
-                >
-                  {link.label}
-                </Button>
-              ))}
+              {navLinks.map((link) =>
+                link.id === "products" ? (
+                  // Opens on hover or keyboard focus
+                  <Box
+                    key={link.id}
+                    sx={{
+                      position: "relative",
+                      "&:hover > .products-menu, &:focus-within > .products-menu": { visibility: "visible", opacity: 1 },
+                    }}
+                  >
+                    <Button component={Link} href="/products" endIcon={<ExpandMoreIcon />} sx={navButtonSx}>
+                      {link.label}
+                    </Button>
+                    <Paper
+                      className="products-menu"
+                      elevation={6}
+                      sx={{ position: "absolute", top: "100%", left: 0, minWidth: 250, py: 1, visibility: "hidden", opacity: 0, transition: "all 0.2s" }}
+                    >
+                      {productLinks.map((item) => (
+                        <MenuItem
+                          key={item.href}
+                          component={Link}
+                          href={item.href}
+                          selected={pathname === item.href}
+                          onClick={(e: React.MouseEvent<HTMLElement>) => e.currentTarget.blur()}
+                          sx={{ color: "text.primary" }}
+                        >
+                          {item.label}
+                        </MenuItem>
+                      ))}
+                    </Paper>
+                  </Box>
+                ) : (
+                  <Button key={link.id} onClick={() => scrollToSection(link.id)} sx={navButtonSx}>
+                    {link.label}
+                  </Button>
+                )
+              )}
             </Box>
 
             {/* Mobile hamburger */}
@@ -118,11 +169,35 @@ export default function Navbar() {
           </IconButton>
         </Box>
         <List>
-          {navLinks.map((link) => (
-            <ListItemButton key={link.id} onClick={() => scrollToSection(link.id)} sx={{ color: "white" }}>
-              <ListItemText primary={link.label} />
-            </ListItemButton>
-          ))}
+          {navLinks.map((link) =>
+            link.id === "products" ? (
+              <Box key={link.id}>
+                <ListItemButton onClick={() => setProductsOpen((open) => !open)} aria-expanded={productsOpen} sx={{ color: "white" }}>
+                  <ListItemText primary={link.label} />
+                  {productsOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                </ListItemButton>
+                <Collapse in={productsOpen}>
+                  <List disablePadding>
+                    {productLinks.map((item) => (
+                      <ListItemButton
+                        key={item.href}
+                        component={Link}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        sx={{ color: "white", pl: 4 }}
+                      >
+                        <ListItemText primary={item.label} />
+                      </ListItemButton>
+                    ))}
+                  </List>
+                </Collapse>
+              </Box>
+            ) : (
+              <ListItemButton key={link.id} onClick={() => scrollToSection(link.id)} sx={{ color: "white" }}>
+                <ListItemText primary={link.label} />
+              </ListItemButton>
+            )
+          )}
         </List>
       </Drawer>
     </>

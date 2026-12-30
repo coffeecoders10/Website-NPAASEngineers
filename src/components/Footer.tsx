@@ -8,8 +8,10 @@ import EmailIcon from "@mui/icons-material/Email";
 const shortLinks = [
   { label: "Home", id: "home" },
   { label: "About Us", id: "about" },
-  { label: "Services", id: "services" },
   { label: "Products", id: "products" },
+  { label: "Services", id: "services" },
+  { label: "Industries", id: "industries" },
+  { label: "Projects", id: "projects" },
   { label: "Team", id: "team" },
   { label: "Contact", id: "contact" },
 ];
@@ -118,7 +120,7 @@ export default function Footer() {
               <Box
                 key={link.id}
                 component="a"
-                href={`#${link.id}`}
+                href={`/#${link.id}`}
                 sx={{
                   display: "flex",
                   alignItems: "center",

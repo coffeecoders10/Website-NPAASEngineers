@@ -3,11 +3,13 @@ import Box from "@mui/material/Box";
 import Topbar from "@/components/Topbar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Stats from "@/components/sections/Stats";
 import AboutUs from "@/components/sections/AboutUs";
 import ServicesOffered from "@/components/sections/ServicesOffered";
 import Inquiries from "@/components/sections/Inquiries";
 import Products from "@/components/sections/Products";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import Industries from "@/components/sections/Industries";
+import Projects from "@/components/sections/Projects";
 import Team from "@/components/sections/Team";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
@@ -24,11 +26,13 @@ export default function Page() {
       <main>
         <Hero />
         <AboutUs />
-        <ServicesOffered />
-        <Stats />
-        <Inquiries />
         <Products />
+        <ServicesOffered />
+        <WhyChooseUs />
+        <Industries />
+        <Projects />
         <Team />
+        <Inquiries />
         <Contact />
       </main>
       <Footer />
