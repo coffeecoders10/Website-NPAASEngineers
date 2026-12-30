@@ -15,6 +15,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import FloatingContacts from "@/components/ui/FloatingContacts";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export default function Page() {
@@ -36,6 +37,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <FloatingContacts />
       <BackToTop />
     </Box>
   );
